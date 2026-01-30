@@ -1,0 +1,104 @@
+/* ================= ROOT COLOR ================= */
+:root {
+  --sun-yellow: #f6c90e;
+  --sun-yellow-soft: #ffd84d;
+  --sun-orange: #ff9f1c;
+  --sun-brown: #5a3e1b;
+  --leaf-green: #2f7d32;
+  --leaf-green-dark: #1f5f2a;
+}
+
+/* ================= BACKGROUND ================= */
+body.container {
+  background: radial-gradient(circle at bottom, #1a120b 0%, #050505 70%);
+  overflow: hidden;
+}
+
+/* ================= NIGHT GLOW ================= */
+.night {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 80%, rgba(255, 200, 80, 0.08), transparent 60%);
+  z-index: 0;
+}
+
+/* ================= FLOWER CENTER ================= */
+.flower__white-circle {
+  background: radial-gradient(circle, #7a4a1c 0%, var(--sun-brown) 60%, #2d1b0c 100%);
+  box-shadow: 0 0 30px rgba(255, 180, 50, 0.5);
+}
+
+/* ================= PETALS ================= */
+.flower__leaf {
+  background: linear-gradient(
+    145deg,
+    var(--sun-yellow) 0%,
+    var(--sun-yellow-soft) 40%,
+    var(--sun-orange) 100%
+  );
+  box-shadow: inset -3px -6px 10px rgba(0,0,0,0.15),
+              0 0 15px rgba(255, 200, 50, 0.4);
+}
+
+/* ================= PETAL GLOW ================= */
+.flower__light {
+  background: radial-gradient(circle, rgba(255, 220, 120, 0.9), rgba(255, 220, 120, 0));
+  filter: blur(2px);
+}
+
+/* ================= STEM ================= */
+.flower__line {
+  background: linear-gradient(
+    to bottom,
+    var(--leaf-green),
+    var(--leaf-green-dark)
+  );
+}
+
+/* ================= STEM LEAVES ================= */
+.flower__line__leaf,
+.flower__g-front__leaf,
+.flower__g-right .leaf,
+.flower__g-fr__leaf,
+.long-g .leaf {
+  background: linear-gradient(
+    135deg,
+    #3fa34d 0%,
+    #2f7d32 100%
+  );
+  box-shadow: inset -2px -4px 6px rgba(0,0,0,0.2);
+}
+
+/* ================= GRASS ================= */
+.flower__grass {
+  background: linear-gradient(
+    to top,
+    #1e5f2a,
+    #3fa34d
+  );
+}
+
+.flower__grass__leaf {
+  background: linear-gradient(
+    to top,
+    #2f7d32,
+    #4caf50
+  );
+}
+
+/* ================= ANIMATION SOFT ================= */
+.flower,
+.flower__leaf,
+.flower__line,
+.leaf {
+  animation-timing-function: ease-in-out;
+}
+
+/* ================= SUNLIGHT EFFECT ================= */
+.flowers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(255, 200, 80, 0.12), transparent 60%);
+  pointer-events: none;
+}
